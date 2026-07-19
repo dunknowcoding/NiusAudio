@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Relicense the library under Apache-2.0 for standard open-source ecosystem
+  distribution, including Arduino Library Manager.
+
 ## 0.3.0
 
 - Add generic allocation-free I2S input and output module classes.

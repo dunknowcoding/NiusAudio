@@ -6,7 +6,7 @@ microphones, analog front ends, amplifiers, and wireless audio modules.**
 [![Arduino Library](https://img.shields.io/badge/Arduino-library-00979D?logo=arduino&logoColor=white)](https://github.com/dunknowcoding/NiusAudio)
 [![ESP32 I2S](https://img.shields.io/badge/ESP32-I2S%20play%20%2B%20capture-E7352C)](https://github.com/espressif/arduino-esp32)
 [![No heap in frame paths](https://img.shields.io/badge/audio%20frames-no%20heap-2E8B57)](docs/API_REFERENCE.md)
-[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 NiusAudio turns the small audio boards sold under many different storefront
 names into explicit, readable sketches. Pick a module class, state the wiring,
@@ -73,9 +73,8 @@ arduino-cli lib install --git-url https://github.com/dunknowcoding/NiusAudio
 
 ### Source checkout
 
-Clone or copy this repository into the Arduino sketchbook `libraries`
-directory. Do not copy `_work`, `build`, or `dist`; those paths are ignored
-development output and are not part of the library.
+Clone this repository into the Arduino sketchbook `libraries` directory, or
+install a release archive so only the published library surface is present.
 
 ## Choose a driver
 
@@ -158,4 +157,4 @@ board-feature evidence without changing the familiar module classes.
 
 ## License
 
-PolyForm Noncommercial 1.0.0. See [LICENSE](LICENSE).
+Apache License 2.0. See [LICENSE](LICENSE).

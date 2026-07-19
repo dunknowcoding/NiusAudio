@@ -23,12 +23,6 @@
 - `arduino:zephyr:unoq` with `examples/BasicInfo`
 - `rp2040:rp2040:rpipico`, `rp2040:rp2040:rpipico2`, and `rp2040:rp2040:generic_rp2350` with `examples/BasicInfo`
 
-### Build artifact checks
-
-- RP2040 baseline build artifacts generated under `_work/rp2040-basic-build`
-- STM32 baseline build artifacts generated under `_work/stm32-basic-build`
-- Representative build artifacts now exist under `_work/verify_*` for AVR, megaAVR, SAM, SAMD, Renesas Uno R4, Uno Q, RP2040, RP2350, and ArduinoNRF validation sweeps
-
 ## What the current checks prove
 
 - The library is installable as a standard Arduino library.
@@ -40,9 +34,10 @@
 - The qualified two-slot transport format, signed 16-bit format rejection, and
   the generic no-register module surface compile against Arduino-ESP32.
 
-## What is not yet claimed
+## Qualification scope
 
-- Full hardware verification on RP2040, nRF52, or STM32 audio transport paths
-- Full hardware verification on RP2350, SAMD, Renesas, megaAVR, SAM, or Uno Q targets
-
-These validation notes will grow as more module families are exercised on real hardware.
+Physical audio qualification currently covers the ESP32-S3 with the WeAct
+ES8311 + NS4150B fixture. Other listed architectures are portability-build
+targets; a module becomes physically qualified on another architecture when
+the same codec-response, transport, playback, capture, and recovery checks
+pass there.

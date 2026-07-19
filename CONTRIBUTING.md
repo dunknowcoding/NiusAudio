@@ -31,5 +31,4 @@ arduino-cli compile --fqbn esp32:esp32:esp32s3 --library . examples/generic_i2s_
 
 ## License
 
-Contributions are accepted under the repository’s PolyForm Noncommercial
-1.0.0 license.
+Contributions are accepted under the Apache License 2.0.
