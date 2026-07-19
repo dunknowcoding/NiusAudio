@@ -1,0 +1,15 @@
+NiusAudio	KEYWORD1
+NiusAudioWeActEs8311Board	KEYWORD1
+NiusAudioPins	KEYWORD1
+NiusAudioFormat	KEYWORD1
+begin	KEYWORD2
+supportsPlayback	KEYWORD2
+supportsRecording	KEYWORD2
+supportsCodecControl	KEYWORD2
+platformName	KEYWORD2
+backendStatus	KEYWORD2
+useDefaultPins	KEYWORD2
+setControlPins	KEYWORD2
+setAudioPins	KEYWORD2
+setFormat	KEYWORD2
+lastMessage	KEYWORD2

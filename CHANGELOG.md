@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.3.0
+
+- Add generic allocation-free I2S input and output module classes.
+- Reject incompatible PCM formats instead of silently packing them as 16-bit.
+- Preserve the qualified two-slot ESP32 wire format while treating the
+  signed-16 convenience API as one logical sample stream.
+- Handle the full signed 16-bit magnitude range in capture helpers.
+- Add strict CI, licensing, product documentation, and NobroRTOS integration
+  groundwork.
+
+## 0.2.0
+
+- Add the initial module catalog, Arduino examples, ESP32 I2S backend, ES8311
+  codec control, playback, and microphone capture.

@@ -1,0 +1,10 @@
+_work/
+build/
+dist/
+.arduinoIDE/
+.vscode/
+*.log
+*.map
+*.elf
+*.bin
+*.hex
