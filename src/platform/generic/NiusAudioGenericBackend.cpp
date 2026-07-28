@@ -10,6 +10,7 @@ namespace {
 
 I2SClass gI2s;
 bool gAudioActive = false;
+int8_t gCaptureSlot = -1;
 const char *gBackendStatus = "ESP32 I2S transport is available.";
 
 i2s_data_bit_width_t toEsp32BitWidth(uint8_t bitsPerSample) {
@@ -131,6 +132,7 @@ bool NiusAudioBackend::beginAudio(const NiusAudioPins &pins, const NiusAudioForm
     }
 
     gAudioActive = true;
+    gCaptureSlot = -1;
     gBackendStatus = "ESP32 I2S transport is active.";
     return true;
 #else
@@ -146,6 +148,7 @@ void NiusAudioBackend::endAudio() {
         gI2s.end();
         gAudioActive = false;
     }
+    gCaptureSlot = -1;
     gBackendStatus = "ESP32 I2S transport is stopped.";
 #endif
 }
@@ -227,10 +230,31 @@ size_t NiusAudioBackend::readMonoSamples(int16_t *samples, size_t sampleCount) {
         const size_t bytesRead = gI2s.readBytes(reinterpret_cast<char *>(frameBuffer), bytesRequested);
         const size_t framesRead = bytesRead / bytesPerFrame;
 
+        uint64_t leftEnergy = 0;
+        uint64_t rightEnergy = 0;
+        for (size_t i = 0; i < framesRead; ++i) {
+            const size_t offset = i * bytesPerFrame;
+            const int16_t left = static_cast<int16_t>(
+                frameBuffer[offset + 0] | (frameBuffer[offset + 1] << 8));
+            const int16_t right = static_cast<int16_t>(
+                frameBuffer[offset + 2] | (frameBuffer[offset + 3] << 8));
+            leftEnergy += left < 0 ? static_cast<uint32_t>(-static_cast<int32_t>(left))
+                                  : static_cast<uint32_t>(left);
+            rightEnergy += right < 0 ? static_cast<uint32_t>(-static_cast<int32_t>(right))
+                                    : static_cast<uint32_t>(right);
+        }
+        // Mono codecs can drive either standard-I2S slot while the ESP32
+        // peripheral returns both. Lock onto the first slot that carries
+        // energy instead of assuming that every module uses the left slot.
+        if (gCaptureSlot < 0 && (leftEnergy != 0 || rightEnergy != 0)) {
+            gCaptureSlot = rightEnergy > leftEnergy ? 1 : 0;
+        }
+
         for (size_t i = 0; i < framesRead; ++i) {
             const size_t offset = i * bytesPerFrame;
             const int16_t left = static_cast<int16_t>(frameBuffer[offset + 0] | (frameBuffer[offset + 1] << 8));
-            samples[sampleIndex + i] = left;
+            const int16_t right = static_cast<int16_t>(frameBuffer[offset + 2] | (frameBuffer[offset + 3] << 8));
+            samples[sampleIndex + i] = gCaptureSlot == 1 ? right : left;
         }
 
         sampleIndex += framesRead;

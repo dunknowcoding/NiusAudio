@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- Detect and lock the active standard-I2S capture slot on stereo ESP32
+  transports so mono codec microphones work regardless of left/right slot
+  placement.
+
 ## 0.3.1
 
 - Relicense the library under Apache-2.0 for standard open-source ecosystem
