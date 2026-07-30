@@ -9,7 +9,7 @@
 static const int SD = 3;        // Module label: SD
 static const int I2C_SDA = 8;   // Module label: SDA
 static const int I2C_SCL = 9;   // Module label: SCL
-static const int MCLK = 10;     // Module label: MC
+static const int MCLK = -1;     // Use the ES8311 BCLK-derived clock route
 static const int BCLK = 14;     // Module label: BCK
 static const int DOUT = 12;     // Module label: DO, codec to controller
 static const int WS = 13;       // Module label: WS
@@ -22,7 +22,7 @@ void setup() {
   delay(2000);
 
   // Override every pin explicitly so the user can see the full setup surface.
-  module.setControlPins(SD, I2C_SDA, I2C_SCL, MCLK); // shutdown pin, I2C SDA, I2C SCL, codec master clock
+  module.setControlPins(SD, I2C_SDA, I2C_SCL, MCLK); // shutdown, I2C, optional controller MCLK
   module.setAudioPins(BCLK, DOUT, WS, DIN);  // bit clock, codec data out, word select, codec data in
   module.setFormat(16000, 16, 1);            // 16 kHz sample rate, 16-bit samples, mono transport
   module.setCodecAddress(0x18);

@@ -3,7 +3,7 @@
 #include "core/NiusAudioBackend.h"
 
 const char *NiusAudio::libraryVersion() {
-    return "0.3.1";
+    return "0.3.3";
 }
 
 const char *NiusAudio::platformName() {

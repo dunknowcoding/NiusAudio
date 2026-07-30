@@ -13,7 +13,9 @@ public:
     static bool supportsPlayback();
     static bool supportsRecording();
     static bool supportsCodecControl();
-    static bool beginAudio(const NiusAudioPins &pins, const NiusAudioFormat &format);
+    static bool beginAudio(const NiusAudioPins &pins,
+                           const NiusAudioFormat &format,
+                           bool wide16BitSlots = false);
     static void endAudio();
     static bool audioActive();
     static size_t writeMonoSamples(const int16_t *samples, size_t sampleCount);

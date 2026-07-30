@@ -197,11 +197,14 @@ Important parameters:
 - `frequencyHz` is the tone frequency.
 - `durationMs` is the playback duration in milliseconds.
 - `amplitude` is the PCM peak amplitude.
+- `mclkPin` selects the clock route: use a routed controller MCLK pin, or `-1`
+  for the ES8311 BCLK-derived route. The BCLK-derived route automatically uses
+  32-bit physical I2S slots and keeps `writeSamples` / `readSamples` signed-16.
 
 Typical use:
 
 ```cpp
-module.setControlPins(SD, I2C_SDA, I2C_SCL, MCLK);
+module.setControlPins(SD, I2C_SDA, I2C_SCL, -1);
 module.setAudioPins(BCLK, DOUT, WS, DIN);
 module.setFormat(16000, 16, 1);
 module.begin();

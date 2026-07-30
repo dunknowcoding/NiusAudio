@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3
+
+- Add an automatic BCLK-derived ES8311 clock route when `mclkPin` is `-1`.
+- Use 32-bit physical I2S slots with left-aligned signed-16 samples for that
+  route while keeping the public signed-16 API and existing transports stable.
+- Qualify playback, microphone capture, deadline/fault recovery, and repeated
+  transport restart on an ESP32-S3 with a WeAct ES8311 + NS4150B module.
+- Keep the runtime version string synchronized with the package version.
+
 ## 0.3.2
 
 - Detect and lock the active standard-I2S capture slot on stereo ESP32

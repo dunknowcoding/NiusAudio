@@ -21,7 +21,7 @@ NiusAudioWeActEs8311Board audio;
 void setup() {
   Serial.begin(115200);
 
-  audio.setControlPins(3, 8, 9, 10);  // SD, SDA, SCL, MCLK
+  audio.setControlPins(3, 8, 9, -1);  // SD, SDA, SCL, BCLK-derived clock
   audio.setAudioPins(14, 12, 13, 11); // BCLK, codec DOUT, WS, codec DIN
   audio.setFormat(16000, 16, 1);
 
@@ -130,6 +130,17 @@ Module classes use a small common vocabulary:
 The current PCM convenience API is signed 16-bit. The ESP32 backend rejects a
 wider configured sample format instead of silently sending incorrectly packed
 frames.
+
+For WeAct ES8311 modules, pass the routed MCLK pin when the controller supplies
+one. Pass `-1` as `mclkPin` to select the module's BCLK-derived clock route:
+
+```cpp
+audio.setControlPins(SD, SDA, SCL, -1);
+audio.setAudioPins(BCLK, DOUT, WS, DIN);
+```
+
+The driver then selects 32-bit physical I2S slots while preserving the public
+signed-16 sample API. This route supports both playback and microphone capture.
 
 ## Validation
 

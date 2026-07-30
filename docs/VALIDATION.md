@@ -6,7 +6,9 @@
 
 - WeAct ES8311 + NS4150B module
 - ESP32S3 target
-- Result: codec control ready, I2S transport ready, tone playback completed, microphone samples captured
+- Result: codec control ready; BCLK-derived I2S transport ready; three
+  separated tone bands observed; microphone samples captured; 48 bounded
+  playback/capture frames followed by fail-close and recovery
 
 ### Arduino CLI compile checks
 
@@ -31,6 +33,8 @@
 - The generic compile-safe matrix was exercised locally on installed AVR, megaAVR, SAM, SAMD, Renesas, Uno Q, RP2040, RP2350, and ArduinoNRF targets.
 - The first codec module can be configured and exercised on real ESP32S3 hardware.
 - The current ES8311 control flow and ESP32 transport path are not only compile-time constructs.
+- The BCLK-derived ES8311 route preserves changing microphone samples,
+  signed-16 playback/capture, and restart recovery on physical hardware.
 - The qualified two-slot transport format, signed 16-bit format rejection, and
   the generic no-register module surface compile against Arduino-ESP32.
 

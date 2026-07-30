@@ -27,6 +27,7 @@ public:
 
     void setAddress(uint8_t address);
     uint8_t address() const;
+    void useBitClockAsMasterClock(bool enabled);
 
     bool beginControl(TwoWire &wire, const NiusAudioFormat &format);
     bool isConnected(TwoWire &wire);
@@ -45,6 +46,7 @@ private:
     const ClockProfile *findClockProfile(const NiusAudioFormat &format) const;
 
     uint8_t _address;
+    bool _bitClockAsMasterClock;
     const char *_lastMessage;
 };
 

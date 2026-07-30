@@ -62,7 +62,8 @@ NiusAudio uses three support levels when describing board compatibility for a mo
 
 ### WeAct ES8311 + NS4150B
 
-- Required features: I2C control, I2S playback, I2S capture, and preferably routable MCLK.
+- Required features: I2C control, I2S playback, and I2S capture. The ESP32
+  route supports either a routed MCLK or an ES8311 BCLK-derived clock.
 - Supported well: ESP32 boards with I2S and `Wire`.
 - Compile-safe only: RP2040, RP2350, ArduinoNRF nRF52, STM32, SAMD, Renesas.
 - Not a practical target: classic AVR boards without digital audio transport.

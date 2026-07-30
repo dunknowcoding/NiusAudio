@@ -37,7 +37,9 @@ const NiusAudioEs8311Codec::ClockProfile kClockProfiles[] = {
 }
 
 NiusAudioEs8311Codec::NiusAudioEs8311Codec()
-    : _address(kEs8311DefaultAddress), _lastMessage("Codec not started.") {}
+    : _address(kEs8311DefaultAddress),
+      _bitClockAsMasterClock(false),
+      _lastMessage("Codec not started.") {}
 
 void NiusAudioEs8311Codec::setAddress(uint8_t address) {
     _address = address;
@@ -45,6 +47,10 @@ void NiusAudioEs8311Codec::setAddress(uint8_t address) {
 
 uint8_t NiusAudioEs8311Codec::address() const {
     return _address;
+}
+
+void NiusAudioEs8311Codec::useBitClockAsMasterClock(bool enabled) {
+    _bitClockAsMasterClock = enabled;
 }
 
 bool NiusAudioEs8311Codec::beginControl(TwoWire &wire, const NiusAudioFormat &format) {
@@ -229,10 +235,20 @@ bool NiusAudioEs8311Codec::configureClock(TwoWire &wire, const NiusAudioFormat &
     }
 
     uint8_t reg06 = 0;
-    if (!writeRegister(wire, kRegClockSource, 0x3F)) {
+    // Some compact ES8311 modules do not route a usable external MCLK even
+    // when the breakout labels the pad. In BCLK-derived mode bit 7 selects
+    // BCLK as the codec clock source; 32-bit stereo slots provide a 64*Fs
+    // BCLK, so the x4 pre-multiplier below recreates the 256*Fs clock profile.
+    if (!writeRegister(wire, kRegClockSource,
+                       _bitClockAsMasterClock ? 0xBF : 0x3F)) {
         return false;
     }
-    if (!writeRegister(wire, kRegClock02, static_cast<uint8_t>(((clock->preDiv - 1U) << 5) | (clock->preMulti << 3)))) {
+    uint8_t clock02 = static_cast<uint8_t>(
+        ((clock->preDiv - 1U) << 5) | (clock->preMulti << 3));
+    if (_bitClockAsMasterClock) {
+        clock02 |= 0x10;
+    }
+    if (!writeRegister(wire, kRegClock02, clock02)) {
         return false;
     }
     if (!writeRegister(wire, kRegClock03, static_cast<uint8_t>((clock->fsMode << 6) | clock->adcOsr))) {

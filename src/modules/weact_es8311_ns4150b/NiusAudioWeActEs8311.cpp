@@ -51,6 +51,7 @@ bool NiusAudioWeActEs8311Board::begin() {
     enableBoardPower();
     beginWire();
 
+    _codec.useBitClockAsMasterClock(_pins.mclkPin < 0);
     _codecControlReady = _codec.beginControl(*_wire, _format);
     if (_codecControlReady) {
         _lastMessage = _codec.lastMessage();
@@ -66,7 +67,8 @@ bool NiusAudioWeActEs8311Board::beginAudio() {
         return false;
     }
 
-    _audioReady = NiusAudioBackend::beginAudio(_pins, _format);
+    _audioReady = NiusAudioBackend::beginAudio(
+        _pins, _format, _pins.mclkPin < 0);
     if (_audioReady) {
         _lastMessage = "Audio transport is ready.";
         return true;
