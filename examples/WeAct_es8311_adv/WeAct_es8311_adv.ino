@@ -44,7 +44,8 @@ void setup() {
 
   uint16_t averageLevel = 0;
   uint16_t peakLevel = 0;
-  // Play a tone and then sample the microphone so both paths are visible.
+  // Play a tone, then measure both levels over the same microphone window.
+  // This does not measure acoustic loopback.
   if (!module.playAndCaptureTone(660, 1000, 12000, &averageLevel, &peakLevel)) { // 660 Hz tone, 1000 ms, amplitude 12000
     Serial.println(module.lastMessage());
     return;

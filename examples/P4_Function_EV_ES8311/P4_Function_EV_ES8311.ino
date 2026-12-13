@@ -10,7 +10,7 @@ NiusAudioWeActEs8311Board audio;
 void setup() {
   Serial.begin(115200);
   audio.setControlPins(53, 7, 8, 13);  // PA enable, SDA, SCL, MCLK
-  audio.setAudioPins(12, 11, 10, 9);   // BCLK, codec DO, WS, codec DI
+  audio.setAudioPins(12, 9, 10, 11);   // BCLK, MCU DOUT, WS, MCU DIN
   audio.setFormat(16000, 16, 1);
   if (!audio.begin() || !audio.beginAudio()) {
     Serial.println(audio.lastMessage());

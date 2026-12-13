@@ -189,6 +189,11 @@ Main functions:
 - `capturePeakLevel(sampleCount = 128)`
 - `playTone(frequencyHz, durationMs, amplitude = 12000)`
 - `playAndCaptureTone(frequencyHz, durationMs, amplitude, averageLevel, peakLevel)`
+  plays the tone and then calculates both levels from the same 256 captured
+  samples. If either level was requested but capture is short, the function
+  returns false and leaves the requested levels unchanged. With both output
+  pointers null, it performs playback only. This is not a synchronized capture
+  or an acoustic loopback measurement.
 
 Important parameters:
 

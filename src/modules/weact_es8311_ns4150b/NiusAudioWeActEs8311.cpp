@@ -257,11 +257,14 @@ bool NiusAudioWeActEs8311Board::playAndCaptureTone(uint16_t frequencyHz, uint16_
     if (!playTone(frequencyHz, durationMs, amplitude)) {
         return false;
     }
-    if (averageLevel != NULL) {
-        *averageLevel = captureAverageLevel(256);
+    if (averageLevel == nullptr && peakLevel == nullptr) {
+        return true;
     }
-    if (peakLevel != NULL) {
-        *peakLevel = capturePeakLevel(256);
+    if (!niusAudioCaptureToneLevels(
+            [this](int16_t *buffer, size_t count) { return readSamples(buffer, count); },
+            averageLevel, peakLevel)) {
+        _lastMessage = "Tone playback completed, but microphone capture was incomplete.";
+        return false;
     }
     _lastMessage = "Tone playback and capture completed.";
     return true;

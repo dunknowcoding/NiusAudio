@@ -22,16 +22,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check tone capture with synthetic PCM
+        run: |
+          c++ -std=c++11 -Wall -Wextra -Werror tests/tone_levels.cpp -o /tmp/nius-audio-tone-levels
+          /tmp/nius-audio-tone-levels
       - uses: arduino/setup-arduino-cli@v2
       - name: Install pinned board cores
         run: |
           arduino-cli core update-index
           arduino-cli core install arduino:avr@1.8.7
           arduino-cli core install esp32:esp32@3.3.10
-      - name: Compile portable and ESP32-S3 paths
+      - name: Compile portable, ESP32-S3 and ESP32-P4 paths
         run: |
           arduino-cli compile --fqbn arduino:avr:uno --library . examples/BasicInfo
           arduino-cli compile --fqbn esp32:esp32:esp32s3 --library . examples/WeAct_es8311_adv
+          arduino-cli compile --fqbn esp32:esp32:esp32p4 --library . examples/P4_Function_EV_ES8311
           arduino-cli compile --fqbn esp32:esp32:esp32s3 --library . examples/generic_i2s_output
           arduino-cli compile --fqbn esp32:esp32:esp32s3 --library . examples/generic_i2s_input
       - name: Reject generated product files
