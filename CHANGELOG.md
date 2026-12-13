@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5
+
+- Avoid STM32 device header name collisions in sixteen audio examples.
+- Use a 3.3 V starting reference for STM32 MAX4466 and MAX9814 examples.
+  Set it to the measured ADC reference and match the active ADC resolution.
+
 ## 0.3.4
 
 Correct ESP32-P4 Function EV ES8311 data pins, reject partial captures and validate capture levels.

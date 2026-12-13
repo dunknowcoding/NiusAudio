@@ -48,3 +48,19 @@ jobs:
             echo "generated file found in repository"
             exit 1
           fi
+
+  stm32-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: arduino/setup-arduino-cli@81d310742121c928ea9c8bbd407b4217b432ae02
+      - name: Compile audio examples against STM32 device headers
+        shell: bash
+        run: |
+          set -euo pipefail
+          index=https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+          arduino-cli core update-index --additional-urls "$index"
+          arduino-cli core install STMicroelectronics:stm32@3.1.0 --additional-urls "$index"
+          for sketch in examples/{cs5343,lm386,max4466,max9814,max98306,mh_m18,pam8403,tpa3116d2}_{basic,adv}; do
+            arduino-cli compile -b STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F446RE --library . "$sketch"
+          done
