@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+Correct ESP32-P4 Function EV ES8311 data pins, reject partial captures and validate capture levels.
+
 ## 0.3.3
 
 - Add an automatic BCLK-derived ES8311 clock route when `mclkPin` is `-1`.
