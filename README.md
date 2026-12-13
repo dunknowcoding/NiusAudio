@@ -169,3 +169,14 @@ board-feature evidence without changing the familiar module classes.
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+### ESP32-P4 Function EV Board
+
+The [v1.5.2 board manual](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html)
+and [Espressif BSP](https://github.com/espressif/esp-bsp/blob/master/bsp/esp32_p4_function_ev_board/include/bsp/esp32_p4_function_ev_board.h)
+are the references for `P4_Function_EV_ES8311`. At the MCU the signals are
+SDA 7, SCL 8, MCLK 13, SCLK 12, LRCLK 10, DOUT 9, DIN 11 and PA enable 53.
+Codec DO connects to MCU DIN. This example reuses the ES8311 control API.
+Check the board revision before enabling the amplifier. Playback and capture
+are pending physical validation. For STM32duino the BasicInfo matrix exercises
+library portability only. Verify the actual I2S peripheral before selecting an audio transport.
